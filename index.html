@@ -65,12 +65,13 @@ footer p{max-width:75ch;margin:.4em 0}
 <header class="top"><div class="wrap">
   <div class="eyebrow">Idées de lecture · 2 à 5 ans</div>
   <h1>Belles histoires pour une enfant de 4 ans</h1>
-  <p class="lede"><span id="total">70</span> albums, comptines, contes et imagiers reconnus, à lire ensemble, chacun avec un court résumé et un âge conseillé.</p>
+  <p class="lede"><span id="total">135</span> albums, comptines, contes et imagiers à lire ensemble : des classiques reconnus et des nouveautés remarquées par les spécialistes du livre jeunesse. Chaque livre a un court résumé, un âge conseillé et l'origine de la sélection.</p>
 </div></header>
 <div class="bar"><div class="wrap">
   <div class="row">
     <input type="search" id="q" placeholder="Chercher un titre, un auteur, un mot du résumé" aria-label="Rechercher">
     <select id="niv" aria-label="Âge"><option value="">Tous les âges</option><option value="2">Lisible à 2 ans</option><option value="3">Lisible à 3 ans</option><option value="4">Lisible à 4 ans</option><option value="5">Lisible à 5 ans</option></select>
+    <select id="typ" aria-label="Type"><option value="">Classiques et nouveautés</option><option value="r">Classiques</option><option value="n">Nouveautés 2023-2026</option></select>
   </div>
   <div class="row" id="rays" role="group" aria-label="Catégorie"></div>
   <div class="row" id="sub" role="group" aria-label="Genre ou classe"></div>
@@ -78,11 +79,11 @@ footer p{max-width:75ch;margin:.4em 0}
 </div></div>
 <main><div class="wrap" id="list"><p class="empty">Chargement…</p></div></main>
 <footer><div class="wrap">
-  <p>Ces titres viennent des sélections bibliographiques d'un guide de littérature jeunesse. Ce sont des classiques et des valeurs sûres, faciles à trouver en librairie ou à emprunter en bibliothèque.</p>
+  <p>Les classiques viennent des sélections bibliographiques d'un guide de littérature jeunesse. Les nouveautés viennent des coups de cœur du Centre national de la littérature pour la jeunesse de la BnF (Flash 2024-2025 et Avant-Revue d'octobre et novembre 2026) et du Prix Sorcières 2026, décerné par des libraires et des bibliothécaires.</p>
   <p>L'âge est un conseil, pour une lecture partagée avec un adulte. La couverture peut être celle d'une autre édition.</p>
 </div></footer>
 <script>
-const RAYS=["Histoires du soir","Comptines et chansons","Contes","Loups, cochons et contes détournés","Imagiers et découverte du monde"];
+const RAYS=["Histoires du soir","Comptines, chansons et poèmes","Contes","Loups, cochons et contes détournés","Imagiers et découverte du monde"];
 const GEN=["Mythe et récit historique","Romance","Enquête","Aventure","SF et dystopie","Merveilleux et fantasy","Humour","Fantastique et frisson","Société / tranche de vie"];
 let DATA=[],ray="",cl="";
 const $=id=>document.getElementById(id);
@@ -107,8 +108,8 @@ function card(d){
   <div class="pills"><span class="pill lv">${esc(d.niv)}</span>${d.cl?`<span class="pill"><span class="dot" style="background:${d.col}"></span>${esc(d.cl)}</span>`:""}${d.new?'<span class="pill nv">Nouveauté</span>':""}</div>
   <p class="res">${esc(d.res)}</p><p class="src">Origine : ${esc(d.src)}</p></div></article>`}
 function draw(){
-  const q=norm($("q").value.trim()),nv=$("niv").value;
-  const f=DATA.filter(d=>(!ray||d.ray===ray)&&(!cl||d.cl===cl)&&(!nv||d.age<=+nv)&&(!q||d.k.includes(q)));
+  const q=norm($("q").value.trim()),nv=$("niv").value,ty=$("typ").value;
+  const f=DATA.filter(d=>(!ray||d.ray===ray)&&(!cl||d.cl===cl)&&(!nv||d.age<=+nv)&&(!ty||(ty==="n")===d.new)&&(!q||d.k.includes(q)));
   $("count").textContent=f.length+" titre"+(f.length>1?"s":"")+" affiché"+(f.length>1?"s":"");
   if(!f.length){$("list").innerHTML='<p class="empty">Aucun titre ne correspond. Essayez un autre mot ou retirez un filtre.</p>';return}
   const groups=[];const idx={};
@@ -117,7 +118,7 @@ function draw(){
 }
 $("rays").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;ray=b.dataset.v;cl="";drawChips();draw()});
 $("sub").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cl=b.dataset.v;drawChips();draw()});
-["q","niv"].forEach(id=>$(id).addEventListener("input",draw));
+["q","niv","typ"].forEach(id=>$(id).addEventListener("input",draw));
 fetch("data.json").then(r=>r.json()).then(d=>{DATA=d;DATA.forEach(x=>x.k=norm([x.t,x.a,x.ed,x.res,x.cl,x.ray].join(" ")));$("total").textContent=DATA.length;drawChips();draw()})
  .catch(()=>{$("list").innerHTML='<p class="empty">La liste n\'a pas pu être chargé. Rechargez la page.</p>'});
 </script>
