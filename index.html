@@ -98,14 +98,14 @@ const CFG={
   niv:[["","Tous les âges"],["2","Lisible à 2 ans"],["3","Lisible à 3 ans"],["4","Lisible à 4 ans"],["5","Lisible à 5 ans"]],
   typ:[["","Classiques et nouveautés"],["r","Classiques"],["n","Nouveautés 2023-2026"]],
   okNiv:(d,v)=>d.age<=+v,
-  foot:"<p>Les classiques viennent des sélections bibliographiques d'un guide de littérature jeunesse. Les nouveautés viennent des coups de cœur du Centre national de la littérature pour la jeunesse de la BnF (Flash 2024-2025 et Avant-Revue d'octobre et novembre 2026) et du Prix Sorcières 2026, décerné par des libraires et des bibliothécaires.</p><p>L'âge est un conseil, pour une lecture partagée avec un adulte. La couverture peut être celle d'une autre édition.</p>"},
+  foot:"<p>Les classiques viennent des sélections bibliographiques du livre « Tout sur la littérature jeunesse » de Sophie Van der Linden. Les nouveautés viennent des coups de cœur du Centre national de la littérature pour la jeunesse de la BnF (Flash 2024-2025 et Avant-Revue d'octobre et novembre 2026) et du Prix Sorcières 2026, décerné par des libraires et des bibliothécaires.</p><p>L'âge est un conseil, pour une lecture partagée avec un adulte. La couverture peut être celle d'une autre édition.</p>"},
  college:{file:"data-college.json",pre:"s",eyebrow:"CDI · propositions d'achats",h1:"Catalogue de prospection du CDI",
   lede:n=>n+" livres adaptés au collège et absents de notre fonds, chacun avec un court résumé et l'origine de la sélection. Les romans sont rangés par genre, les documentaires par classe Dewey.",
   rays:["Romans","Documentaires","Bandes dessinées","Mangas","Contes et légendes","Albums","Théâtre","Poésie"],
   niv:[["","Tous les niveaux"],["6","6e"],["5","5e"],["4","4e"],["3","3e"]],
   typ:[["","Nouveautés et références"],["n","Nouveautés 2024-2026"],["r","Titres de référence"]],
   okNiv:(d,v)=>levels(d.niv).includes(v),
-  foot:"<p>Les nouveautés viennent des sélections 2024-2026 : BnF/CNLJ (Flash et Avant-Revue), Prix des Incorruptibles, Pépites de Montreuil, Prix Vendredi, Prix Sorcières, Prix Mangawa, Angoulême, InterCDI et Le Monde. Les titres de référence viennent des sélections bibliographiques d'un guide de littérature jeunesse.</p><p>Le niveau est un conseil. Pour les titres de référence, la couverture peut être celle d'une autre édition ou d'un autre tome de la série.</p>"}};
+  foot:"<p>Les nouveautés viennent des sélections 2024-2026 : BnF/CNLJ (Flash et Avant-Revue), Prix des Incorruptibles, Pépites de Montreuil, Prix Vendredi, Prix Sorcières, Prix Mangawa, Angoulême, InterCDI et Le Monde. Les titres de référence viennent des sélections bibliographiques du livre « Tout sur la littérature jeunesse » de Sophie Van der Linden.</p><p>Le niveau est un conseil. Pour les titres de référence, la couverture peut être celle d'une autre édition ou d'un autre tome de la série.</p>"}};
 const CACHE={};let TAB="petits",C=CFG.petits,DATA=[],ray="",cl="";
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
