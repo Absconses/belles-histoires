@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Belles histoires pour une enfant de 4 ans</title>
+<title>Belles histoires · sélections de livres jeunesse</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 /* Layout : bandeau titre, barre de filtres collante, puis sections de fiches en grille. */
 :root{
-  --bg:#f3f6f5; --surface:#ffffff; --ink:#16262b; --muted:#566a70; --line:#d5e0e0;
-  --accent:#1E5A6B; --accent-ink:#ffffff; --gold:#FFC96B; --new:#1f7a33;
+  --bg:#f6f1f3; --surface:#ffffff; --ink:#2b1a22; --muted:#6f5a64; --line:#e3d8dd;
+  --accent:var(--head); --accent-ink:#ffffff; --gold:#FFC96B; --new:#1f7a33;
   --display:"Bricolage Grotesque","Trebuchet MS",sans-serif; --body:"Figtree","Segoe UI",Arial,sans-serif;
 }
 @media (prefers-color-scheme: dark){
@@ -20,7 +20,7 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.45}
-header.top{background:#1E5A6B;color:#fff;padding:28px 20px 24px}
+header.top{background:var(--head);color:#fff;padding:28px 20px 24px}
 .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
 header.top .wrap{padding:0}
 .eyebrow{font-family:var(--display);font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:.8rem;color:#FFC96B}
@@ -45,7 +45,7 @@ h2 small{font-family:var(--body);font-weight:400;font-size:.85rem;color:var(--mu
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:start}
 .card{--cw:96px}.cov{width:var(--cw);border-radius:6px;box-shadow:0 2px 6px rgba(0,0,0,.25);background-repeat:no-repeat}
-.noc{width:96px;aspect-ratio:2/3;border-radius:6px;background:#1E5A6B;color:#FFC96B;font-family:var(--display);font-weight:800;font-size:.8rem;line-height:1.1;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;overflow-wrap:anywhere}
+.noc{width:96px;aspect-ratio:2/3;border-radius:6px;background:var(--head);color:#FFC96B;font-family:var(--display);font-weight:800;font-size:.8rem;line-height:1.1;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;overflow-wrap:anywhere}
 .card h3{font-size:1.02rem;line-height:1.2;margin:0;font-weight:700;text-wrap:balance}
 .by{font-style:italic;color:var(--muted);font-size:.88rem;margin:.15em 0 0}
 .ed{font-size:.82rem;color:var(--muted);margin:0}
@@ -59,42 +59,63 @@ h2 small{font-family:var(--body);font-weight:400;font-size:.85rem;color:var(--mu
 footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padding:18px 0 40px}
 footer p{max-width:75ch;margin:.4em 0}
 @media (max-width:420px){.grid{grid-template-columns:1fr}.card{grid-template-columns:76px 1fr;gap:10px;--cw:76px}.noc{width:76px}}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tab{font:inherit;font-family:var(--display);font-weight:700;font-size:.95rem;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:7px 16px;cursor:pointer}
+.tab[aria-selected=true]{background:#fff;color:var(--head);border-color:#fff}
+:root{--head:#1E5A6B}body.college{--head:#62243C}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]) body.college{--accent:#62243C}}
+:root[data-theme="light"] body.college{--accent:#62243C}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <div class="eyebrow">Idées de lecture · 2 à 5 ans</div>
-  <h1>Belles histoires pour une enfant de 4 ans</h1>
-  <p class="lede"><span id="total">135</span> albums, comptines, contes et imagiers à lire ensemble : des classiques reconnus et des nouveautés remarquées par les spécialistes du livre jeunesse. Chaque livre a un court résumé, un âge conseillé et l'origine de la sélection.</p>
+  <div class="tabs" role="tablist" aria-label="Catalogue">
+    <button type="button" class="tab" role="tab" data-tab="petits">Pour les petits · 2 à 5 ans</button>
+    <button type="button" class="tab" role="tab" data-tab="college">Pour le collège · 6e à 3e</button>
+  </div>
+  <div class="eyebrow" id="eyebrow"></div>
+  <h1 id="h1"></h1>
+  <p class="lede" id="lede"></p>
 </div></header>
 <div class="bar"><div class="wrap">
   <div class="row">
     <input type="search" id="q" placeholder="Chercher un titre, un auteur, un mot du résumé" aria-label="Rechercher">
-    <select id="niv" aria-label="Âge"><option value="">Tous les âges</option><option value="2">Lisible à 2 ans</option><option value="3">Lisible à 3 ans</option><option value="4">Lisible à 4 ans</option><option value="5">Lisible à 5 ans</option></select>
-    <select id="typ" aria-label="Type"><option value="">Classiques et nouveautés</option><option value="r">Classiques</option><option value="n">Nouveautés 2023-2026</option></select>
+    <select id="niv" aria-label="Âge ou niveau"></select>
+    <select id="typ" aria-label="Type"></select>
   </div>
-  <div class="row" id="rays" role="group" aria-label="Catégorie"></div>
+  <div class="row" id="rays" role="group" aria-label="Rubrique"></div>
   <div class="row" id="sub" role="group" aria-label="Genre ou classe"></div>
   <div class="row"><span class="count" id="count" aria-live="polite"></span></div>
 </div></div>
 <main><div class="wrap" id="list"><p class="empty">Chargement…</p></div></main>
-<footer><div class="wrap">
-  <p>Les classiques viennent des sélections bibliographiques d'un guide de littérature jeunesse. Les nouveautés viennent des coups de cœur du Centre national de la littérature pour la jeunesse de la BnF (Flash 2024-2025 et Avant-Revue d'octobre et novembre 2026) et du Prix Sorcières 2026, décerné par des libraires et des bibliothécaires.</p>
-  <p>L'âge est un conseil, pour une lecture partagée avec un adulte. La couverture peut être celle d'une autre édition.</p>
-</div></footer>
+<footer><div class="wrap" id="foot"></div></footer>
 <script>
-const RAYS=["Histoires du soir","Comptines, chansons et poèmes","Contes","Loups, cochons et contes détournés","Imagiers et découverte du monde"];
 const GEN=["Mythe et récit historique","Romance","Enquête","Aventure","SF et dystopie","Merveilleux et fantasy","Humour","Fantastique et frisson","Société / tranche de vie"];
-let DATA=[],ray="",cl="";
+const CFG={
+ petits:{file:"data-petits.json",pre:"k",eyebrow:"Idées de lecture · 2 à 5 ans",h1:"Belles histoires pour les petits",
+  lede:n=>n+" albums, comptines, contes et imagiers à lire ensemble : des classiques reconnus et des nouveautés remarquées par les spécialistes du livre jeunesse. Chaque livre a un court résumé, un âge conseillé et l'origine de la sélection.",
+  rays:["Histoires du soir","Comptines, chansons et poèmes","Contes","Loups, cochons et contes détournés","Imagiers et découverte du monde"],
+  niv:[["","Tous les âges"],["2","Lisible à 2 ans"],["3","Lisible à 3 ans"],["4","Lisible à 4 ans"],["5","Lisible à 5 ans"]],
+  typ:[["","Classiques et nouveautés"],["r","Classiques"],["n","Nouveautés 2023-2026"]],
+  okNiv:(d,v)=>d.age<=+v,
+  foot:"<p>Les classiques viennent des sélections bibliographiques d'un guide de littérature jeunesse. Les nouveautés viennent des coups de cœur du Centre national de la littérature pour la jeunesse de la BnF (Flash 2024-2025 et Avant-Revue d'octobre et novembre 2026) et du Prix Sorcières 2026, décerné par des libraires et des bibliothécaires.</p><p>L'âge est un conseil, pour une lecture partagée avec un adulte. La couverture peut être celle d'une autre édition.</p>"},
+ college:{file:"data-college.json",pre:"s",eyebrow:"CDI · propositions d'achats",h1:"Catalogue de prospection du CDI",
+  lede:n=>n+" livres adaptés au collège et absents de notre fonds, chacun avec un court résumé et l'origine de la sélection. Les romans sont rangés par genre, les documentaires par classe Dewey.",
+  rays:["Romans","Documentaires","Bandes dessinées","Mangas","Contes et légendes","Albums","Théâtre","Poésie"],
+  niv:[["","Tous les niveaux"],["6","6e"],["5","5e"],["4","4e"],["3","3e"]],
+  typ:[["","Nouveautés et références"],["n","Nouveautés 2024-2026"],["r","Titres de référence"]],
+  okNiv:(d,v)=>levels(d.niv).includes(v),
+  foot:"<p>Les nouveautés viennent des sélections 2024-2026 : BnF/CNLJ (Flash et Avant-Revue), Prix des Incorruptibles, Pépites de Montreuil, Prix Vendredi, Prix Sorcières, Prix Mangawa, Angoulême, InterCDI et Le Monde. Les titres de référence viennent des sélections bibliographiques d'un guide de littérature jeunesse.</p><p>Le niveau est un conseil. Pour les titres de référence, la couverture peut être celle d'une autre édition ou d'un autre tome de la série.</p>"}};
+const CACHE={};let TAB="petits",C=CFG.petits,DATA=[],ray="",cl="";
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
 function levels(n){const m=n.match(/\d/g)||[];if(!m.length)return[];const a=+m[0],b=+m[m.length-1];const r=[];for(let k=Math.max(a,b);k>=Math.min(a,b);k--)r.push(String(k));return r}
 function chip(label,n,on,col){return `<button type="button" class="chip" aria-pressed="${on}" data-v="${esc(label)}">${col?`<span class="dot" style="background:${col}"></span>`:""}${esc(label||"Tout")} <small>${n}</small></button>`}
 function drawChips(){
-  $("rays").innerHTML=chip("",DATA.length,ray==="")+RAYS.map(r=>chip(r,DATA.filter(d=>d.ray===r).length,ray===r)).join("");
+  $("rays").innerHTML=chip("",DATA.length,ray==="")+C.rays.map(r=>chip(r,DATA.filter(d=>d.ray===r).length,ray===r)).join("");
   let h="";
-  if(ray==="Romans"||ray==="Documentaires"){
+  if(TAB==="college"&&(ray==="Romans"||ray==="Documentaires")){
     const inr=DATA.filter(d=>d.ray===ray);
     const cls=ray==="Romans"?GEN:[...new Set(inr.map(d=>d.cl))].sort();
     h=chip("",inr.length,cl==="")+cls.map(c=>chip(c,inr.filter(d=>d.cl===c).length,cl===c,(inr.find(d=>d.cl===c)||{}).col)).join("");
@@ -103,24 +124,39 @@ function drawChips(){
 }
 function card(d){
   let cov=`<div class="noc">${esc(d.t)}</div>`;
-  if(d.img){const [sh,x,y,w,h]=d.img;cov=`<div class="cov" role="img" aria-label="Couverture de ${esc(d.t)}" style="aspect-ratio:${w}/${h};background-image:url(s${sh}.jpg);background-size:calc(var(--cw)*${1600/1}/${w}) auto;background-position:calc(var(--cw)*${-x}/${w}) calc(var(--cw)*${-y}/${w})"></div>`}
+  if(d.img){const [sh,x,y,w,h]=d.img;cov=`<div class="cov" role="img" aria-label="Couverture de ${esc(d.t)}" style="aspect-ratio:${w}/${h};background-image:url(${C.pre}${sh}.jpg);background-size:calc(var(--cw)*1600/${w}) auto;background-position:calc(var(--cw)*${-x}/${w}) calc(var(--cw)*${-y}/${w})"></div>`}
   return `<article class="card">${cov}<div><h3>${esc(d.t)}</h3><p class="by">${esc(d.a)}</p><p class="ed">${esc(d.ed)}</p>
   <div class="pills"><span class="pill lv">${esc(d.niv)}</span>${d.cl?`<span class="pill"><span class="dot" style="background:${d.col}"></span>${esc(d.cl)}</span>`:""}${d.new?'<span class="pill nv">Nouveauté</span>':""}</div>
-  <p class="res">${esc(d.res)}</p><p class="src">Origine : ${esc(d.src)}</p></div></article>`}
+  <p class="res">${esc(d.res)}</p><p class="src">Origine : ${esc(d.src)}${d.isbn?" · ISBN "+d.isbn:""}</p></div></article>`}
 function draw(){
   const q=norm($("q").value.trim()),nv=$("niv").value,ty=$("typ").value;
-  const f=DATA.filter(d=>(!ray||d.ray===ray)&&(!cl||d.cl===cl)&&(!nv||d.age<=+nv)&&(!ty||(ty==="n")===d.new)&&(!q||d.k.includes(q)));
+  const f=DATA.filter(d=>(!ray||d.ray===ray)&&(!cl||d.cl===cl)&&(!nv||C.okNiv(d,nv))&&(!ty||(ty==="n")===!!d.new)&&(!q||d.k.includes(q)));
   $("count").textContent=f.length+" titre"+(f.length>1?"s":"")+" affiché"+(f.length>1?"s":"");
   if(!f.length){$("list").innerHTML='<p class="empty">Aucun titre ne correspond. Essayez un autre mot ou retirez un filtre.</p>';return}
   const groups=[];const idx={};
   for(const d of f){const key=d.ray+(d.cl?" · "+d.cl:"");if(!(key in idx)){idx[key]=groups.length;groups.push({key,col:d.col,items:[]})}groups[idx[key]].items.push(d)}
   $("list").innerHTML=groups.map(g=>`<section><h2>${g.col?`<span class="dot" style="background:${g.col}"></span>`:""}${esc(g.key)} <small>${g.items.length} titre${g.items.length>1?"s":""}</small></h2><div class="grid">${g.items.map(card).join("")}</div></section>`).join("");
 }
+const opts=a=>a.map(([v,l])=>`<option value="${v}">${l}</option>`).join("");
+function show(tab){
+  TAB=CFG[tab]?tab:"petits";C=CFG[TAB];ray="";cl="";DATA=[];
+  document.body.className=TAB;
+  document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===TAB));
+  $("eyebrow").textContent=C.eyebrow;$("h1").textContent=C.h1;$("lede").textContent=C.lede("…");$("foot").innerHTML=C.foot;
+  $("niv").innerHTML=opts(C.niv);$("typ").innerHTML=opts(C.typ);$("q").value="";
+  $("rays").innerHTML="";$("sub").innerHTML="";$("count").textContent="";
+  $("list").innerHTML='<p class="empty">Chargement…</p>';
+  const t=TAB;
+  (CACHE[t]?Promise.resolve(CACHE[t]):fetch(C.file).then(r=>r.json()).then(d=>{d.forEach(x=>x.k=norm([x.t,x.a,x.ed,x.res,x.cl||"",x.ray].join(" ")));return CACHE[t]=d}))
+   .then(d=>{if(t!==TAB)return;DATA=d;$("lede").textContent=C.lede(d.length);drawChips();draw()})
+   .catch(()=>{if(t===TAB)$("list").innerHTML='<p class="empty">La liste n\'a pas pu être chargée. Rechargez la page.</p>'});
+}
+document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(!b)return;try{history.replaceState(null,"","#"+b.dataset.tab)}catch(_){}show(b.dataset.tab)});
 $("rays").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;ray=b.dataset.v;cl="";drawChips();draw()});
 $("sub").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cl=b.dataset.v;drawChips();draw()});
 ["q","niv","typ"].forEach(id=>$(id).addEventListener("input",draw));
-fetch("data.json").then(r=>r.json()).then(d=>{DATA=d;DATA.forEach(x=>x.k=norm([x.t,x.a,x.ed,x.res,x.cl,x.ray].join(" ")));$("total").textContent=DATA.length;drawChips();draw()})
- .catch(()=>{$("list").innerHTML='<p class="empty">La liste n\'a pas pu être chargé. Rechargez la page.</p>'});
+addEventListener("hashchange",()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
 </script>
 </body>
 </html>
